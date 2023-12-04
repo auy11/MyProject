@@ -9,18 +9,19 @@ import java.util.Random;
     private Card[] comhand;//For computer's hand.
     private Card[] comboard;//For computer's board.
     private Card[] myboard;
- }
+ 
 
 Random r = new Random();
 public class Card{
       private int value;
       private String colors;// blue , yellow ,  red , green , white. 
-      private String degree;// negative , positive ,  double , flip.
+      private String degree;// negative , positive ,  double , flip , blank.
  Card(String colors, String degree , int value){
       this.value=value;
       this.degree=degree;
       this.colors=colors;
  }
+}
 
  public int getValue{
       return value;
@@ -30,60 +31,58 @@ public class Card{
        return colors;
  }
 
- public String getDegree{
+ public String getDegree;{
        return degree;
- }
-
- }
-public Card[][] getCards() {
-    return cards;
-}
-public void setCards(Card[][] cards) {
-    this.cards = cards;
-}
-public Card[] getMydeck() {
-    return mydeck;
-}
-public void setMydeck(Card[] mydeck) {
-    this.mydeck = mydeck;
-}
-public Card[] getComdeck() {
-    return comdeck;
-}
-public void setComdeck(Card[] comdeck) {
-    this.comdeck = comdeck;
-}
-public Card[] getMyhand() {
-    return myhand;
-}
-public void setMyhand(Card[] myhand) {
-    this.myhand = myhand;
-}
-public Card[] getComhand() {
-    return comhand;
-}
-public void setComhand(Card[] comhand) {
-    this.comhand = comhand;
-}
-public Card[] getComboard() {
-    return comboard;
-}
-public void setComboard(Card[] comboard) {
-    this.comboard = comboard;
-}
-public Card[] getMyboard() {
-    return myboard;
-}
-public void setMyboard(Card[] myboard) {
-    this.myboard = myboard;
-}
-public Random getR() {
-    return r;
-}
-public void setR(Random r) {
-    this.r = r;
 }
          
+public void setMyboard(int a , Card card){
+        this.myboard[a] = card;
+} 
+public void setComboard(int a, Card card){
+       this.comboard[a] = card;
+}
+
+public Bluejack(){
+     myboard=new Card[9];//We have max 9 cards in game.
+     comboard = new Card[9];//We have max 9 cards in game.
+     game();
+
+}
+
+public void game(){
+     setcards();
+     shuffle();
+     sethand();
+     returns();
+     
+
+
+}
+public void setcards() {
+    this.cards=new Card[4][10];
+    String[] colors = {"Blue","Yellow","Green","Red","White"};
+    String[] degree = {"Positive","Negative","Double","Flip","Blank"};
+
+for(int i = 0; i<4;i++){
+    for(int m = 0; m<10;m++){
+         cards[i][m] =  new Card(colors[i],"Blank",m+1);
+    }
+ }
+}
+public void shuffle() {
+    for(int i = 0; i<4; i++){
+         for(int m = 0; m<10; m++){
+            int randindex = r.nextInt(4);
+            int randindex2 = r.nextInt(10);
+            Card temp = cards[randindex][randindex2];
+            cards[randindex][randindex2] = cards[i][m];
+            cards[i][m] = temp;
+         }
+    }
+
+}
+
+}
 
 
 
