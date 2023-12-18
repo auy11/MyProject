@@ -48,6 +48,30 @@ public class bluejack {
                 colorsUsed[card[0]] = true;
                 hand[i] = card;
             }
+            SpecialCard(hand);
+        return hand;
+    }
+    private static void displayHands(int[][] computerHand, int[][] playerHand) {
+        System.out.println("Computer Hand: " + arrayToString(computerHand));
+        System.out.println("Player Hand: " + arrayToString(playerHand));
+
+    }
+    private static void SpecialCard(int[][] hand) {
+        if (hand.length > WINNING_CARD_COUNT) {
+            double rand = random.nextDouble();
+          if (rand < FLIP_X2_PROBABILITY) {
+                int[] flipCard = {4, -1};
+                hand[WINNING_CARD_COUNT - 1] = flipCard;
+          }else if (rand < FLIP_X2_PROBABILITY + FLIP_PROBABILITY) {
+                int[] doubleCard = dealCard();
+                hand[WINNING_CARD_COUNT - 1] = doubleCard;
+          } else if (rand < FLIP_X2_PROBABILITY + FLIP_PROBABILITY + X2_PROBABILITY) {
+                int[] flipCard = {4, 2};
+                hand[WINNING_CARD_COUNT - 1] = flipCard;
+            }
+        }
+    }
+ 
         
             }
         
