@@ -76,6 +76,16 @@ public class bluejack {
         int cardValue = random.nextInt(CARDS_PER_COLOR) + 1;
         return new int[]{colorIndex, cardValue};
     }
+    private static int[][] modifyHand(int[][] hand, int[] card) { // Eldeki kartları değiştirme methodu.
+        for (int i = 0; i < hand.length; i++) {
+            if (hand[i][0] == 0) {
+                hand[i] = card;
+                break;
+            }
+        }
+        return hand;
+    }
+
         
             }
         
