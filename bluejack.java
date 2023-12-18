@@ -129,6 +129,14 @@ public class bluejack {
  
             int playerScore = getTotal(playerHand) + getTotal(playerBoard);
             int computerScore = getTotal(computerHand) + getTotal(computerBoard);
+         if (computerScore <= 20 && (computerScore >= playerScore || playerScore > 20)) {
+                computerWins++;
+                System.out.println("Computer wins this round!");
+     } else {
+                playerWins++;
+                System.out.println("Player wins this round!");
+            }
+            
 
 
             
