@@ -118,6 +118,11 @@ public class bluejack {
                 computerHand = modifyHand(computerHand, computerCard);
                 System.out.println("Computer drew a card: " + cardToString(computerCard));
             }
+            int[][] playerBoard = new int[2][MAX_BOARD_SIZE];
+            int[][] computerBoard = new int[2][MAX_BOARD_SIZE];
+ 
+            playerBoard = placeInitialCards(playerBoard, playerHand);
+            computerBoard = placeInitialCards(computerBoard, computerHand);
 
 
 
