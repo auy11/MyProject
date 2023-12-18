@@ -121,9 +121,14 @@ public class bluejack {
             int[][] playerBoard = new int[2][MAX_BOARD_SIZE];
             int[][] computerBoard = new int[2][MAX_BOARD_SIZE];
  
-            playerBoard = placeInitialCards(playerBoard, playerHand);
-            computerBoard = placeInitialCards(computerBoard, computerHand);
-
+            playerBoard = placeInitialCards(playerBoard, playerHand);//Kartları oyuncuya vermek için kullandım.
+            computerBoard = placeInitialCards(computerBoard, computerHand);//Kartları bilgisayara vermek için kullandım.
+            playBoardGame(playerBoard, computerBoard);
+ 
+            displayResults(computerHand, playerHand, computerBoard, playerBoard);
+ 
+            int playerScore = getTotal(playerHand) + getTotal(playerBoard);
+            int computerScore = getTotal(computerHand) + getTotal(computerBoard);
 
 
             
