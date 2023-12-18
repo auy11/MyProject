@@ -35,9 +35,10 @@ public class bluejack {
            }
                
            }
-         public static int[][] dealCard();
-            int hand[][]=new int[MAX_CARDS_IN_HAND][2];
+           private static int[][] dealInitialCards() {
+            int[][] hand = new int[MAX_CARDS_IN_HAND][2];
             boolean[] colorsUsed = new boolean[COLORS.length];
+     
             for (int i = 0; i < WINNING_CARD_COUNT; i++) {
                 int[] card;
                 do {
@@ -47,12 +48,16 @@ public class bluejack {
                 colorsUsed[card[0]] = true;
                 hand[i] = card;
             }
-         }
+        
+            }
+        
+        
+         
 
             
 
            
-    }
+    
 
 
 
@@ -62,4 +67,4 @@ public class bluejack {
 
 
 
-    }
+    
