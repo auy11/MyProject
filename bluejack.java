@@ -114,7 +114,12 @@ public class bluejack {
                     throw new Exception("Invalid choice. Please enter 'h' to hit or 's' to stand.");
                 }
 
-                
+                int[] computerCard = dealCard();
+                computerHand = modifyHand(computerHand, computerCard);
+                System.out.println("Computer drew a card: " + cardToString(computerCard));
+            }
+
+
 
             
 
