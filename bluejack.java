@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class bluejack {
     // Static kullanmamın sebebi önce onları boş olarak gösterip sonra istediğim değerleri atamak.
-    
+
     private static final double FLIP_X2_PROBABILITY = 0.04;//iki destede toplam 2 özel kartın gelme olasılığı.
     private static final double FLIP_PROBABILITY = 0.2;//tek destedeki gelme olasılığı.
     private static final double X2_PROBABILITY = 0.2;//tek destedeki gelme olasılığı.
@@ -22,6 +22,22 @@ public class bluejack {
     private static int playerWins=0;
     private static int computerWins=0;
     private static int[][] GameHistory=new int[MAX_GAME_HISTORY][2];//10 oyun sonundaki durumu göstermek için.
+    private static int gameIndex=0;
+    
+    public static void main(String[]  args){
+           try{
+            playGame();
+           }catch(Exception e){
+               System.out.println("Error:" + e.getMessage());
+           }finally{
+              scanner.close();
+           }
+               
+           }
+              
+           
+    }
+
 
 
     
