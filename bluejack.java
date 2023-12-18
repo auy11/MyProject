@@ -84,7 +84,17 @@ public class bluejack {
             }
         }
         return hand;
+    
     }
+    private static void playGame() throws Exception {//Oyun oynanırken hata vermemesi için kullandım.
+        while (true) {
+            long startTime = System.currentTimeMillis();//Oyunun süresini belirlemek için kullandım.
+ 
+            int[][] playerHand = dealInitialCards();
+            int[][] computerHand = dealInitialCards();
+            int extraCardCount = 0;
+
+            
 
         
             }
