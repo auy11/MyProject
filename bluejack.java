@@ -62,7 +62,7 @@ public class bluejack {
           if (rand < FLIP_X2_PROBABILITY) {
                 int[] flipCard = {4, -1};
                 hand[WINNING_CARD_COUNT - 1] = flipCard;
-          }else if (rand < FLIP_X2_PROBABILITY + FLIP_PROBABILITY) {
+          }else if (rand < FLIP_X2_PROBABILITY + FLIP_PROBABILITY) { //Olasılık hesabı kısmı.
                 int[] doubleCard = dealCard();
                 hand[WINNING_CARD_COUNT - 1] = doubleCard;
           } else if (rand < FLIP_X2_PROBABILITY + FLIP_PROBABILITY + X2_PROBABILITY) {
@@ -71,7 +71,11 @@ public class bluejack {
             }
         }
     }
- 
+    private static int[] dealCard() {
+        int colorIndex = random.nextInt(COLORS.length);
+        int cardValue = random.nextInt(CARDS_PER_COLOR) + 1;
+        return new int[]{colorIndex, cardValue};
+    }
         
             }
         
