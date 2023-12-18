@@ -94,6 +94,28 @@ public class bluejack {
             int[][] computerHand = dealInitialCards();
             int extraCardCount = 0;
 
+            while (true) {
+                displayHands(computerHand, playerHand);
+                char choice = getPlayerChoice(extraCardCount);
+ 
+                if (choice == 'h') {  //Hit seçeneği için  kullandım.
+                    int[] card = dealCard();
+                    playerHand = modifyHand(playerHand, card);
+                    System.out.println("Player drew a card: " + cardToString(card));//Kartı integerdan değerini string olarak yazdırma.
+                    extraCardCount++;//Ekstra olan 4 kartı birer birer artırmak için kullandım.
+
+                   if (extraCardCount >= MAX_EXTRA_CARDS || getTotal(playerHand) > 20) {
+                        System.out.println("Maximum number of extra cards reached or player busted.");
+                        break;
+                    }
+                } else if (choice == 's') { //Stand seçeneği için  kullandım.
+                    break;
+                 } else {
+                    throw new Exception("Invalid choice. Please enter 'h' to hit or 's' to stand.");
+                }
+
+                
+
             
 
         
