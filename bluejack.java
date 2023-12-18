@@ -3,10 +3,11 @@ import java.util.Scanner;
 
 public class bluejack {
     // Static kullanmamın sebebi önce onları boş olarak gösterip sonra istediğim değerleri atamak.
+    //Değişmeyecek değerler için final kullandım.
 
     private static final double FLIP_X2_PROBABILITY = 0.04;//iki destede toplam 2 özel kartın gelme olasılığı.
-    private static final double FLIP_PROBABILITY = 0.2;//tek destedeki gelme olasılığı.
-    private static final double X2_PROBABILITY = 0.2;//tek destedeki gelme olasılığı.
+    private static final double FLIP_PROBABILITY = 0.2;//iki destedeki flipcard gelme olasılığı.
+    private static final double X2_PROBABILITY = 0.2;//iki destedeki  doublecard gelme olasılığı.
  
     private static final int TOTAL_CARDS = 40;// Toplam kart sayısı.
     private static final int CARDS_PER_COLOR = 10;
@@ -17,11 +18,11 @@ public class bluejack {
     private static final int MAX_BOARD_SIZE = 9;// En fazla 9 kart olacağını belirtmek için kullanılır.
     private static final String[] COLORS = {"Red", "Blue", "Green", "Yellow"};
     private static final Random random = new Random();
-    private static final Scanner scanner = new Scanner(System.in);
+    private static final Scanner sc = new Scanner(System.in);
 
     private static int playerWins=0;
     private static int computerWins=0;
-    private static int[][] GameHistory=new int[MAX_GAME_HISTORY][2];//10 oyun sonundaki durumu göstermek için.
+    private static int[][] GameHistory=new int[MAX_GAME_HISTORY][2];//10 oyun sonundaki durumu göstermek için max game history, 2 de player ve computer için.
     private static int gameIndex=0;
     
     public static void main(String[]  args){
@@ -30,11 +31,16 @@ public class bluejack {
            }catch(Exception e){
                System.out.println("Error:" + e.getMessage());
            }finally{
-              scanner.close();
+              sc.close();
            }
                
            }
-              
+         public static int[][] dealCard();
+            int hand[][]=new int[MAX_CARDS_IN_HAND][2];
+            boolean[] colorsUsed = new boolean[COLORS.length];
+            
+            
+
            
     }
 
