@@ -145,6 +145,37 @@ public class bluejack {
                 endGame();
                 break;
             }
+            System.out.println("Do you want to play another round? (y/n): ");
+            if (scanner.nextLine().equalsIgnoreCase("n")) {
+                endGame();
+                break;
+            }
+ 
+            long endTime = System.currentTimeMillis();
+            System.out.println("Round execution time: " + (endTime - startTime) + " milliseconds");
+        }
+    }
+ 
+    private static void playBoardGame(int[][] playerBoard, int[][] computerBoard) {
+        while (true) {
+            displayBoards(computerBoard, playerBoard, getTotal(computerBoard), getTotal(playerBoard));
+            char choice = getPlayerChoice();
+ 
+            if (choice == 'p') {
+                int[] card = dealCard();
+                playerBoard = placeCard(playerBoard, card);
+                System.out.println("Player placed a card: " + cardToString(card));
+            } else if (choice == 'f') {
+                break;
+            } else {
+                System.out.println("Invalid choice. Please enter 'p' to place a card or 'f' to finish your turn.");
+            }
+ 
+            int[] computerCard = dealCard();
+            computerBoard = placeCard(computerBoard, computerCard);
+            System.out.println("Computer placed a card: " + cardToString(computerCard));
+        }
+    }
 
 
             
