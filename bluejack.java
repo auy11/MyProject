@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -52,8 +53,8 @@ public class bluejack {
         return hand;
     }
     private static void displayHands(int[][] computerHand, int[][] playerHand) {
-        System.out.println("Computer Hand: " + arrayToString(computerHand));
-        System.out.println("Player Hand: " + arrayToString(playerHand));
+        System.out.println("Computer Hand: " + Arrays.ToString(computerHand));
+        System.out.println("Player Hand: " + Arrays.ToString(playerHand));
 
     }
     private static void SpecialCard(int[][] hand) {
