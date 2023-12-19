@@ -137,7 +137,14 @@ public class bluejack {
                 playerWins++;
                 System.out.println("Player wins this round!");
             }
-            
+            recordGameResult();
+ 
+            System.out.println("Player Wins: " + playerWins + " | Computer Wins: " + computerWins);
+ 
+            if (playerWins == 3 || computerWins == 3) {
+                endGame();
+                break;
+            }
 
 
             
