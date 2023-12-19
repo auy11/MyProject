@@ -1,4 +1,4 @@
-import java.util.Arrays;
+
 import java.util.Random;
 import java.util.Scanner;
 
@@ -53,8 +53,8 @@ public class bluejack {
         return hand;
     }
     private static void displayHands(int[][] computerHand, int[][] playerHand) {
-        System.out.println("Computer Hand: " + Arrays.ToString(computerHand));
-        System.out.println("Player Hand: " + Arrays.ToString(playerHand));
+        System.out.println("Computer Hand: " + ArrayToString(computerHand));
+        System.out.println("Player Hand: " + ArrayToString(playerHand));
 
     }
     private static void SpecialCard(int[][] hand) {
@@ -176,7 +176,15 @@ public class bluejack {
             System.out.println("Computer placed a card: " + cardToString(computerCard));
         }
     }
-
+    private static int[][] placeCard(int[][] board, int[] card) {
+        for (int i = 0; i < MAX_BOARD_SIZE; i++) {
+            if (board[0][i] == 0) {
+                board[0][i] = card[0];
+                board[1][i] = card[1];
+                break;
+            }
+        }
+        return board;
 
             
 
