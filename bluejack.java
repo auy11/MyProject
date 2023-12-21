@@ -53,8 +53,8 @@ public class bluejack {
         return hand;
     }
     private static void displayHands(int[][] computerHand, int[][] playerHand) {
-        System.out.println("Computer Hand: " + ArrayToString(computerHand));
-        System.out.println("Player Hand: " + ArrayToString(playerHand));
+        System.out.println("Computer Hand: " + arrayToString(computerHand));
+        System.out.println("Player Hand: " + arrayToString(playerHand));
 
     }
     private static void SpecialCard(int[][] hand) {
@@ -146,7 +146,7 @@ public class bluejack {
                 break;
             }
             System.out.println("Do you want to play another round? (y/n): ");
-            if (scanner.nextLine().equalsIgnoreCase("n")) {
+            if (sc.nextLine().equalsIgnoreCase("n")) {
                 endGame();
                 break;
             }
@@ -185,11 +185,97 @@ public class bluejack {
             }
         }
         return board;
+    }
+
+        private static int[][] placeInitialCards(int[][] board, int[][] hand) {
+            for (int i = 0; i < hand.length; i++) {
+                board[0][i] = hand[i][0];
+                board[1][i] = hand[i][1];
+            }
+            return board;
+        }
+     
+        private static void endGame() {
+            System.out.println("Game Over!");
+            System.out.println("Game History:");
+     
+            for (int i = 0; i < gameIndex; i++) {
+                System.out.println("Round " + (i + 1) + ": Player " + GameHistory[i][0] + " - Computer " + GameHistory[i][1]);
+            }
+        }
+     
+        private static void displayResults(int[][] computerHand, int[][] playerHand, int[][] computerBoard, int[][] playerBoard) {
+            System.out.println("Computer Final Hand: " + arrayToString(computerHand) + " (Score: " + getTotal(computerHand) + ")");
+            System.out.println("Player Final Hand: " + arrayToString(playerHand) + " (Score: " + getTotal(playerHand) + ")");
+            System.out.println("Computer Board: " + boardToString(computerBoard) + " (Score: " + getTotal(computerBoard) + ")");
+            System.out.println("Player Board: " + boardToString(playerBoard) + " (Score: " + getTotal(playerBoard) + ")");
+        }
+     
+        private static char getPlayerChoice(int extraCardCount) {
+            if (extraCardCount < MAX_EXTRA_CARDS) {
+                System.out.print("Enter 'h' to hit or 's' to stand: ");
+            } else {
+                System.out.print("Enter 's' to stand: ");
+            }
+            return sc.nextLine().charAt(0);
+        }
+     
+        private static char getPlayerChoice() {
+            System.out.print("Enter 'p' to place a card or 'f' to finish your turn: ");
+            return sc.nextLine().charAt(0);
+        }
+     
+        private static void displayBoards(int[][] computerBoard, int[][] playerBoard, int computerScore, int playerScore) {
+            System.out.println("Computer Board: " + boardToString(computerBoard) + " (Score: " + computerScore + ")");
+            System.out.println("Player Board: " + boardToString(playerBoard) + " (Score: " + playerScore + ")");
+        }
+     
+        private static int getTotal(int[][] hand) {
+            int total = 0;
+            for (int[] card : hand) {
+                if (card[0] != 0) {
+                    total += card[1];
+                }
+            }
+            return total;
+        }
+     
+        private static String cardToString(int[] card) {
+            return COLORS[card[0]] + " " + (card[1] == -1 ? "Flip" : String.valueOf(card[1]));
+        }
+     
+        private static String arrayToString(int[][] array) {
+            StringBuilder sb = new StringBuilder();
+            for (int[] card : array) {
+                if (card[0] != 0) {
+                    sb.append(cardToString(card)).append(", ");
+                }
+            }
+            return sb.toString().replaceAll(", $", "");
+        }
+     
+        private static String boardToString(int[][] board) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < MAX_BOARD_SIZE; i++) {
+                if (board[0][i] != 0) {
+                    sb.append(COLORS[board[0][i]]).append(" ").append(board[1][i]).append(", ");
+                }
+            }
+            return sb.toString().replaceAll(", $", "");
+        }
+     
+        private static void recordGameResult() {
+            GameHistory[gameIndex % MAX_GAME_HISTORY][0] = playerWins;
+            GameHistory[gameIndex % MAX_GAME_HISTORY][1] = computerWins;
+            gameIndex++;
+        }
+    }
+    
 
             
 
         
-            }
+            
         
         
          
