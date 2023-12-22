@@ -10,11 +10,11 @@ public class bluejack {
     private static final double FLIP_PROBABILITY = 0.2;//iki destedeki flipcard gelme olasılığı.
     private static final double X2_PROBABILITY = 0.2;//iki destedeki  doublecard gelme olasılığı.
  
-    private static final int TOTAL_CARDS = 40;// Toplam kart sayısı.
+    private static final int Game_Deck = 40;// Toplam kart sayısı.
     private static final int CARDS_PER_COLOR = 10;
     private static final int MAX_CARDS_IN_HAND = 7;
     private static final int WINNING_CARD_COUNT = 4;
-    private static final int MAX_EXTRA_CARDS = 4;
+    private static final int MAX_EXTRA_CARDS = 3;
     private static final int MAX_GAME_HISTORY = 10;//Kaç oyunun tutulacağını gösteriyor.
     private static final int MAX_BOARD_SIZE = 9;// En fazla 9 kart olacağını belirtmek için kullanılır.
     private static final String[] COLORS = {"Red", "Blue", "Green", "Yellow"};
@@ -40,7 +40,7 @@ public class bluejack {
             int[][] hand = new int[MAX_CARDS_IN_HAND][2];
             boolean[] colorsUsed = new boolean[COLORS.length];
      
-            for (int i = 0; i < WINNING_CARD_COUNT; i++) {
+            for (int i = 0; i <WINNING_CARD_COUNT ; i++) {
                 int[] card;
                 do {
                     card = dealCard();
