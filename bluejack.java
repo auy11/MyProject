@@ -275,6 +275,15 @@ public class bluejack {
         }
         private static void saveGameHistoryToFile() {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter("game_history.txt"))) {
+                for (int i = 0; i < gameIndex; i++) {
+                    String line = "Round " + (i + 1) + ": Player " + GameHistory[i][0] + " - Computer " + GameHistory[i][1];
+                    writer.write(line);
+                    writer.newLine();
+                }
+            } catch (IOException e) {
+                System.out.println("Error writing game history to file: " + e.getMessage());
+            }
+        }
 
     }
     
