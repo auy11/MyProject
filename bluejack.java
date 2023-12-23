@@ -1,4 +1,7 @@
 
+import java.io.*;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -12,7 +15,7 @@ public class bluejack {
  
     private static final int Game_Deck = 40;// Toplam kart sayısı.
     private static final int CARDS_PER_COLOR = 10;
-    private static final int MAX_CARDS_IN_HAND = 7;
+    private static final  int MAX_CARDS_IN_HAND = 8;
     private static final int WINNING_CARD_COUNT = 4;
     private static final int MAX_EXTRA_CARDS = 3;
     private static final int MAX_GAME_HISTORY = 10;//Kaç oyunun tutulacağını gösteriyor.
