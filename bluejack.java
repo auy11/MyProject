@@ -299,6 +299,9 @@ public class bluejack {
             GameHistory[gameIndex % MAX_GAME_HISTORY][0] = playerWins;
             GameHistory[gameIndex % MAX_GAME_HISTORY][1] = computerWins;
             gameIndex++;
+
+            String currentDate = getCurrentDate();
+            System.out.println("Game recorded on: " + currentDate);
         }
         private static void saveGameHistoryToFile() {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter("game_history.txt"))) {
