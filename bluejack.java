@@ -24,6 +24,8 @@ public class bluejack {
     private static final Random random = new Random();
     private static final Scanner sc = new Scanner(System.in);
 
+    
+
     private static int playerWins=0;
     private static int computerWins=0;
     private static int[][] GameHistory=new int[MAX_GAME_HISTORY][2];//10 oyun sonundaki durumu göstermek için max game history, 2 de player ve computer için.
