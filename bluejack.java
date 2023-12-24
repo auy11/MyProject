@@ -54,22 +54,33 @@ public class bluejack {
                 deck[j] = temp;
             }
         }
-           private static int[][] dealInitialCards() {
-            int[][] hand = new int[Game_Deck][2];
+        private static int[][] dealInitialCards() {
+            int[][] deck = new int[Game_Deck][2];
+    
+        
+            int index = 0;
+            for (int colorIndex = 0; colorIndex < COLORS.length; colorIndex++) {
+                for (int cardValue = 1; cardValue <= CARDS_PER_COLOR; cardValue++) {
+                    deck[index++] = new int[]{colorIndex, cardValue};
+                }
+            }
+    
+            // Shuffle the deck
+            shuffleDeck(deck);
+    
+            // Deal the initial cards
+            int[][] hand = new int[MAX_CARDS_IN_HAND][2];
             boolean[] colorsUsed = new boolean[COLORS.length];
-     
-            for (int i = 0; i <WINNING_CARD_COUNT ; i++) {
-                int[] card;
-                do {
-                    card = dealCard();
-                } while (colorsUsed[card[0]]);
-     
-                colorsUsed[card[0]] = true;
+    
+            for (int i = 0; i < WINNING_CARD_COUNT; i++) {
+                int[] card = deck[i];
                 hand[i] = card;
+                colorsUsed[card[0]] = true;
             }
             SpecialCard(hand);
-        return hand;
-    }
+    
+            return hand;
+        }
     private static void displayHands(int[][] computerHand, int[][] playerHand) {
         System.out.println("Computer Hand: " + arrayToString(computerHand));
         System.out.println("Player Hand: " + arrayToString(playerHand));
