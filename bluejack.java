@@ -41,8 +41,21 @@ public class bluejack {
            }
                
            }
+           private static void shuffleDeck(int[][] deck) {
+            int n = deck.length;
+            Random random = new Random();
+    
+            for (int i = n - 1; i > 0; i--) {
+                int j = random.nextInt(i + 1);
+    
+                // Swap deck[i] with deck[j]
+                int[] temp = deck[i];
+                deck[i] = deck[j];
+                deck[j] = temp;
+            }
+        }
            private static int[][] dealInitialCards() {
-            int[][] hand = new int[MAX_CARDS_IN_HAND][2];
+            int[][] hand = new int[Game_Deck][2];
             boolean[] colorsUsed = new boolean[COLORS.length];
      
             for (int i = 0; i <WINNING_CARD_COUNT ; i++) {
