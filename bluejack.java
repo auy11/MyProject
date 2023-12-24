@@ -322,7 +322,7 @@ public class bluejack {
                 }
             } catch (IOException e) {
                 System.out.println("Error reading game history from file: " + e.getMessage());
-            }
+            }        
         }
         private static String getCurrentDate() {
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
