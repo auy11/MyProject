@@ -50,6 +50,7 @@ public class Game {
     private int playerScore = 0;
     private int computerScore = 0;
     private boolean isOver = false;
+    private boolean computerStanding = false;
 
     public Game() {
         newDeck();
@@ -139,31 +140,43 @@ public class Game {
 
     // ---------- computer ----------
 
-    public void computersTurn() {
-        for (int guard = 0; guard < 40; guard++) {
-            int value = computer.value();
-            if (value == TARGET) return;
+    // One computer action (play a card or draw). Returns false once the computer stands.
+    public boolean computerStep() {
+        if (computerStanding) return false;
+        int value = computer.value();
+        if (value == TARGET) { computerStanding = true; return false; }
 
-            // 1) reach exactly 20 with a hand card
-            int exact = findPlay(value, TARGET, TARGET);
-            if (exact >= 0) {
-                announcePlay(exact);
-                return;
-            }
-            if (value > TARGET) {
-                // 2) busted: try to come back to <= 20 with the best fixing card
-                int fix = findPlay(value, Integer.MIN_VALUE, TARGET);
-                if (fix < 0) return; // cannot recover, stand
+        // 1) reach exactly 20 with a hand card
+        int exact = findPlay(value, TARGET, TARGET);
+        if (exact >= 0) {
+            announcePlay(exact);
+            return true;
+        }
+        if (value > TARGET) {
+            // 2) busted: try to come back to <= 20 with the best fixing card
+            int fix = findPlay(value, Integer.MIN_VALUE, TARGET);
+            if (fix >= 0) {
                 announcePlay(fix);
-            } else if (value <= 15) {
-                // 3) low total: draw
-                Card card = draw(computer);
-                if (card == null) return;
+                return true;
+            }
+        } else if (value <= 15) {
+            // 3) low total: draw
+            Card card = draw(computer);
+            if (card != null) {
                 System.out.println("Computer drew a card: " + card);
-            } else {
-                return; // 16..19: stand
+                return true;
             }
         }
+        computerStanding = true; // 16..20, cannot recover, or board full
+        return false;
+    }
+
+    // Called when the player stands: the computer finishes its turn.
+    public void computersTurn() {
+        for (int guard = 0; guard < 40 && computerStep(); guard++) {
+            // keep acting until the computer stands
+        }
+        computerStanding = true;
     }
 
     // Best hand card (index) whose result lands in [min, max] and is closest to 20, or -1.
@@ -243,6 +256,7 @@ public class Game {
     private void resetRound() {
         player.clearBoard();
         computer.clearBoard();
+        computerStanding = false;
         newDeck();
     }
 

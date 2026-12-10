@@ -49,12 +49,14 @@ public class Main {
                         System.out.println("Your board is full, cannot hit anymore.");
                     } else {
                         System.out.println("You drew: " + card);
+                        game.computerStep();
                     }
                 } else if (action.equals("stand")) {
                     standing = true;
                 } else if (action.matches("[1-4]")) {
                     String error = game.playCardPlayer(Integer.parseInt(action) - 1);
                     if (error != null) System.out.println(error);
+                    else game.computerStep();
                 } else {
                     System.out.println("Invalid action");
                 }
