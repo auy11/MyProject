@@ -1,1 +1,1 @@
-MAİN-CLASS:bluejack
+Main-Class: Main
