@@ -31,4 +31,5 @@ java -jar bluejack.jar
 
 `Card`, `Deck`, `Game` (rules + computer AI), `History` / `Turn` (last 10 games, saved to file), `Main` (menu and display).
 
-[![Architecture diagram of auy11/myproject](https://gitdiagram.com/auy11/myproject/diagram.png)](https://gitdiagram.com/auy11/myproject?utm_source=readme&utm_medium=picture)
+<img width="2272" height="4448" alt="auy11-myproject-diagram" src="https://github.com/user-attachments/assets/2af3cd64-393b-423e-8751-d125cb9c3bde" />
+
