@@ -30,3 +30,5 @@ java -jar bluejack.jar
 ## Classes
 
 `Card`, `Deck`, `Game` (rules + computer AI), `History` / `Turn` (last 10 games, saved to file), `Main` (menu and display).
+
+[![Architecture diagram of auy11/myproject](https://gitdiagram.com/auy11/myproject/diagram.png)](https://gitdiagram.com/auy11/myproject?utm_source=readme&utm_medium=picture)
